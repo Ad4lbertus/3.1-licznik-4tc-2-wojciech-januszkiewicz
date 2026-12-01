@@ -1,0 +1,58 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="420" d:DesignHeight="420"
+        Width="420" Height="420"
+        x:Class="minutnik.MainWindow"
+        Title="Minutnik">
+    <StackPanel Margin="24" Spacing="16" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <TextBlock Name="PhaseTextBlock"
+                   Text="Praca"
+                   FontSize="22"
+                   FontWeight="SemiBold"
+                   HorizontalAlignment="Center" />
+
+        <TextBlock Name="TimerTextBlock"
+                   Text="25:00"
+                   FontSize="56"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center" />
+
+        <StackPanel Orientation="Horizontal" Spacing="16" HorizontalAlignment="Center">
+            <StackPanel Spacing="4">
+                <TextBlock Text="Czas pracy (min):" />
+                <TextBox Name="WorkDurationTextBox"
+                         Text="25"
+                         Width="100"
+                         TextChanged="OnDurationTextChanged" />
+            </StackPanel>
+
+            <StackPanel Spacing="4">
+                <TextBlock Text="Czas przerwy (min):" />
+                <TextBox Name="BreakDurationTextBox"
+                         Text="5"
+                         Width="100"
+                         TextChanged="OnDurationTextChanged" />
+            </StackPanel>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center">
+            <Button Name="StartPauseButton"
+                    Content="Start"
+                    Width="110"
+                    HorizontalContentAlignment="Center"
+                    Click="OnStartPauseClick" />
+            <Button Name="ResetButton"
+                    Content="Reset"
+                    Width="110"
+                    HorizontalContentAlignment="Center"
+                    Click="OnResetClick" />
+        </StackPanel>
+
+        <TextBlock Name="CyclesTextBlock"
+                   Text="Skończone cykle: 0"
+                   FontSize="16"
+                   HorizontalAlignment="Center" />
+    </StackPanel>
+</Window>
